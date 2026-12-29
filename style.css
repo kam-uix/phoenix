@@ -870,7 +870,7 @@ body:not([data-view=demo]) .stop {
     }
 }
 
-@media (max-height: 700px) and (min-width: 861px) {
+@media (max-height: 800px) and (min-width: 861px) {
     .info {
         display: none
     }
