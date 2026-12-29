@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phoenix C9</title>
+<meta name="claude:search" content="One-screen dark landing page in black and orange for Phoenix C9, a 3D cyber ninja by KAM.SOFTWARE. A helmet with a glowing line greets the visitor; Explore Model slides the panels away and shows the full figure on a lit platform with 360 rotation, wireframe, materials, animations, exploded parts, light presets and downloads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Michroma&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="home">
+<canvas id="scene" role="img" aria-label="Phoenix C9 in 3D: a ninja in a black hooded jacket and a glossy helmet with a glowing orange line, two katanas on his back"></canvas>
+<div class="shade" aria-hidden="true"></div>
+
+<header>
+  <a class="logo" href="https://kam.software"><svg viewBox="0 0 44 28" aria-hidden="true"><path d="M14 0h8L8 28H0zM36 0h8L30 28h-8z"/></svg><b>KAM.</b>SOFTWARE</a>
+  <nav aria-label="Main">
+    <button type="button" data-go="home">Home</button>
+    <button type="button" data-go="explore">Model</button>
+    <button type="button" data-go="demo">Demo</button>
+  </nav>
+  <div class="social">
+    <a href="https://github.com/kam-uix">GitHub</a>
+    <a href="https://codepen.io/kam_UIX">CodePen</a>
+    <a class="insta" href="https://instagram.com/kam.software">Instagram</a>
+  </div>
+</header>
+
+
+<main class="home" id="home">
+  <section class="intro">
+    <h1>Phoenix <span>C9</span></h1>
+    <p>A rigged 3D cyber ninja for games, animation and the web.</p>
+    <div class="cta">
+      <button class="fill" type="button" data-go="explore">Explore Model <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      <button class="glass" type="button" data-go="demo"><svg class="solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg> Watch Demo</button>
+    </div>
+    <ul class="chips"><li>Blender</li><li>Three.js</li><li>GLB</li></ul>
+  </section>
+
+  <dl class="facts">
+    <div><dt>3D model</dt><dd>PBR materials, 10 parts</dd></div>
+    <div><dt>Animations</dt><dd>Idle, Walk, Wave</dd></div>
+    <div><dt>Rigged</dt><dd>42 bones, ready to pose</dd></div>
+  </dl>
+
+  <section class="cards" aria-label="Look closer">
+    <button type="button" data-mode="animations"><img src="img/motion.webp" alt=""><b>Animations</b><span>Idle, Walk, Wave</span></button>
+    <button type="button" data-mode="materials"><img src="img/fabric.webp" alt=""><b>Materials</b><span>Fabric, leather, metal, light</span></button>
+    <button type="button" data-mode="parts"><img src="img/katana.webp" alt=""><b>Parts</b><span>Take him apart</span></button>
+    <button type="button" data-mode="wireframe"><img src="img/wire.webp" alt=""><b>Wireframe</b><span>See the structure</span></button>
+  </section>
+</main>
+
+
+<div class="explore" id="explore">
+  <section class="left">
+    <button class="glass back" type="button" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> Back</button>
+    <h2>Phoenix <span>C9</span></h2>
+    <p>Drag to turn him, scroll or pinch to zoom.</p>
+    <div class="menu" id="menu" role="group" aria-label="View"></div>
+  </section>
+
+  <aside class="right">
+    <div class="panel" id="tool" aria-live="polite"></div>
+    <div class="panel info">
+      <h3>Model info</h3>
+      <dl id="info"></dl>
+    </div>
+    <div class="get">
+      <a class="fill" id="get" href="phoenix.glb" download>Download Model</a>
+      <button class="fill" id="more" type="button" aria-expanded="false" aria-controls="files" aria-label="Other versions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="files" id="files" hidden>
+        <a href="phoenix.glb" download>Full GLB<small id="s-full"></small></a>
+        <a href="phoenix-lite.glb" download>Light GLB for phones<small id="s-lite"></small></a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="bottom">
+    <div class="group">
+      <button class="glass icon" id="reset" type="button" aria-label="Reset the view"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/></svg></button>
+      <button class="glass icon" id="clean" type="button" aria-label="Hide the panels" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/></svg></button>
+    </div>
+    <div class="turn">
+      <button type="button" data-turn="-1" aria-label="Turn left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" id="spin" aria-pressed="false" aria-label="Turn around by itself"><b id="deg">0°</b><svg viewBox="0 0 100 24" aria-hidden="true"><path d="M30 3C13 5 3 8 3 12c0 5 21 9 47 9s47-4 47-9c0-4-10-7-27-9M52 17l5 4-5 3"/></svg></button>
+      <button type="button" data-turn="1" aria-label="Turn right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="group">
+      <div class="lights" id="lights" role="group" aria-label="Lighting">
+        <button type="button" data-light="studio" aria-label="Studio light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button>
+        <button type="button" data-light="night" aria-label="Night, LED only"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.500 10.500z"/></svg></button>
+        <button type="button" data-light="ember" aria-label="Orange light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.500 2-4.500 0 2 1 3 2 3 1.500 0 2.500-3 2-9.500z"/></svg></button>
+      </div>
+      <button class="glass icon" id="full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<button class="glass stop" id="stop" type="button">Close demo</button>
+<p class="load" id="load" role="status">Loading Phoenix</p>
+<footer>Designed by Kam at <a href="https://kam.software">kam.software</a></footer>
+
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+}}
+</script>
+<script type="module" src="script.js"></script>
+</body>
+</html>
